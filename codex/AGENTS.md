@@ -56,11 +56,16 @@
 
 - Separate specification compliance, practical harm, and corrective priority. Give irreversible loss of user information particular weight; safe manual conflict resolution is not severe merely because it requires user action.
 - If the impact, recovery guarantees, rating, or trade-off remains ambiguous enough to change the decision, review the evidence and alternatives with the collaborating user before making that decision or implementing dependent changes. Continue investigation and independently authorised work; do not force a score or silently choose an interpretation.
+<!-- @only: codex -->
+- Read `public/defect-handling.md` before declaring, reproducing, or fixing a suspected defect, including when changing a regression expectation.
+<!-- @end -->
+<!-- @only: agy -->
 - Establish expected behaviour from the current specification and agreed scope before declaring a defect; intentional rejection or an unmet dependency is not by itself a defect. Before changing production code for a defect, add the smallest practical automated regression test. Run it against the unmodified implementation and confirm failure for the expected behaviour; dependency, fixture, permission, and environment failures are setup problems.
 - Fix only after reproducing the defect, then rerun that test and broader checks proportionate to risk and scope.
 - If automated reproduction is genuinely impractical, document why and define repeatable manual reproduction and verification before editing; report the coverage limitation.
 - When changing an expectation, explain how the original fixture maps to the agreed behaviour and retain coverage of that scenario with behavioural assertions.
 - A passing rerun alone proves no fix. Record the initial failure, rerun revision and conditions, and remaining uncertainty; distinguish a demonstrated fix from an unreproduced failure.
+<!-- @end -->
 
 # Delegation and validation
 
