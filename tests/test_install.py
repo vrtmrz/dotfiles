@@ -230,23 +230,24 @@ class InstallTests(unittest.TestCase):
         shared_skill.mkdir(parents=True)
         (shared_skill / 'SKILL.md').write_text('---\nname: shared-skill\n---\n')
 
-        agy_config = self.home_directory / '.gemini' / 'config'
-        agy_config.mkdir(parents=True)
+        agy_config = self.root / 'agy configuration'
+        agy_config.mkdir()
         legacy_link = agy_config / 'AGENTS.md'
         legacy_link.symlink_to(self.configuration / 'AGENTS.md')
         (agy_config / 'AGENTS.private.md').write_text('# Agy private\n')
 
-        self.install('install4agy.sh')
+        self.install('install4agy.sh', extra_env={'AGY_CONFIG_HOME': str(agy_config)})
 
         installed = (agy_config / 'AGENTS.md').read_text()
         self.assertFalse((agy_config / 'AGENTS.md').is_symlink())
         self.assertEqual(len(list(agy_config.glob('AGENTS.md.backup.*'))), 1)
-        self.assertIn('Root: ~/.gemini/config/guidance', installed)
+        self.assertIn('Root: ~/dev/agy-guidance', installed)
         self.assertIn('Agy only section', installed)
         self.assertNotIn('Codex only section', installed)
         self.assertNotIn('<!-- @only:', installed)
         self.assertFalse((agy_config / 'agents').exists())
-        public_guidance = agy_config / 'guidance' / 'public'
+        public_guidance = self.home_directory / 'dev/agy-guidance/public'
+        self.assertFalse((agy_config / 'guidance').exists())
         self.assertFalse((public_guidance / 'codex_only.md').exists())
         self.assertEqual((public_guidance / 'shared.md').read_text(), '# Shared\nSkills: ~/.gemini/skills\n')
         skills_dir = self.home_directory / '.gemini' / 'skills'
@@ -335,7 +336,7 @@ class InstallTests(unittest.TestCase):
             'Agy tip\n'
         )
         self.assertEqual((agy_installed / 'references' / 'guide.md').read_text(),
-                         'Guidance: ~/.gemini/config/guidance\n')
+                         'Guidance: ~/dev/agy-guidance\n')
         self.assertFalse((agy_installed / 'agents').exists())
         self.assertTrue(os.access(agy_installed / 'scripts' / 'run.py', os.X_OK))
 

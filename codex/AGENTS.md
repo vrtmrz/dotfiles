@@ -1,6 +1,6 @@
 # Task-specific guidance
 
-- The core rules below apply throughout the task. Detailed Markdown guidance is read on demand; these files are not automatically imported. Resolve the guidance root as `{{GUIDANCE_ROOT}}`. Use the public or private subdirectory shown in each reference.
+- The core rules below apply throughout the task. Detailed Markdown guidance is read on demand; these files are not automatically imported. Resolve the guidance root as `{{GUIDANCE_ROOT}}`. Use the `public/` or `{{PERSONAL_GUIDANCE_SUBDIR}}/` subdirectory shown in each reference.
 - Read applicable files before their triggering action. Re-evaluate when the task changes or resumes after handover. Reuse current guidance already read; do not load all files by default.
 - If a required file is missing or unreadable, report the exact path, recover it from its owning source where authorised, and pause only work that depends on it. Continue independently authorised work. Pass applicable paths and requirements to subagents.
 

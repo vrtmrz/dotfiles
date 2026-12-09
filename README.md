@@ -65,10 +65,12 @@ The installer also copies `codex/guidance/*.md` into
 
 `./install4agy.sh` (`--target agy`) uses the same shared sources while filtering
 out Codex-only files (`<!-- @targets: codex -->`), Codex-only blocks (`<!-- @only: codex -->`),
-`.toml` agent definitions, and `agents/openai.yaml` metadata in rendered skills,
-expanding placeholders (`{{AGENT_HOME}}`, `{{GUIDANCE_ROOT}}`, `{{SKILLS_ROOT}}`,
-`{{SKILLS_SHELL_ROOT}}`), and writing into `${AGY_CONFIG_HOME:-$HOME/.gemini/config}` and
-`${AGY_SKILLS_HOME:-$HOME/.gemini/skills}`.
+`.toml` agent definitions, and `agents/openai.yaml` metadata in rendered skills.
+It expands placeholders for the configuration, guidance, and skills paths and
+writes core guidance into `${AGY_CONFIG_HOME:-$HOME/.gemini/config}`, skills into
+`${AGY_SKILLS_HOME:-$HOME/.gemini/skills}`, and public detail files into
+`~/dev/agy-guidance/public/`. The generated core refers to `~/dev/agy-guidance/`
+for files read on demand.
 
 Run the appropriate installer again
 after changing core or detailed guidance, an agent definition, or a skill. Start
@@ -108,8 +110,9 @@ new handover.
 
 LabNotes preserve purposes, decisions, progress, and validation in an external Markdown record. Their PROGRESS section identifies the recorded session, device, environment, repository, portable working location, and revision, together with the preservation state and resume source. Detailed evidence is linked separately. The [labnote skill](codex/skills/labnote/SKILL.md) provides a template and a Python helper for listing progress, marking a stable task identifier, and appending comments. At an agreed session end or handover, the chosen preservation route can be a readable Notion article, a Git snapshot with necessary attachments, both, or local continuation. Ordinary updates do not publish notes. Read the template when creating a note; its instructions are not copied into every task record. Local locations, naming policies, and private archive destinations belong in private guidance.
 
-Private detail files use the separate `guidance/private/` namespace. The public
-installer leaves that namespace and unrelated files untouched. A missing
+Personal detail files use `guidance/private/` in the Codex configuration or
+`~/dev/agy-guidance/local/` for Antigravity CLI. The public installer leaves
+those directories and unrelated files untouched. A missing
 required detail file is reported before the dependent work proceeds; authorised
 independent work can continue.
 
