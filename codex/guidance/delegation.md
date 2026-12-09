@@ -10,7 +10,7 @@
 
 ## Role selection
 
-For an independent audit, use a fresh read-only reviewer on a provider other than Antigravity, separate from the implementer. Prefer a different provider from the implementer when suitably capable. If no eligible reviewer is available, report the audit as pending, state the options, and continue independent work.
+For an independent audit, use a fresh read-only reviewer separate from the implementer. Apply the workflow’s reviewer eligibility rules when it defines them. In the absence of a workflow-specific rule, use a provider other than Antigravity. Prefer a different provider from the implementer when suitably capable. If no eligible reviewer is available, report the audit as pending, state the options, and continue independent work.
 
 <!-- @only: codex -->
 - Use `luna_explorer` for bounded repository investigation, tracing, test and configuration inspection, and log analysis. Treat it as strictly read-only even if inherited runtime permissions would allow writes.
@@ -30,7 +30,7 @@ Choose the model and its supported reasoning effort separately for each assignme
 
 - Give each agent one bounded contract with the question or requirements, relevant context, and a stop condition. For implementation, specify file or module ownership, required behaviour, compatibility constraints, acceptance criteria, and focused validation.
 <!-- @only: codex -->
-- Set `fork_turns="none"` explicitly for each child. Write a self-contained prompt with the objective, relevant evidence, permitted actions, and required result. Ask the child to return any question that would change the scope, together with the evidence needed to decide it.
+- Set `fork_turns="none"` explicitly for each child. Keep the task with the main agent if the child would need to inherit the parent's conversation history to complete it. Write a self-contained prompt with the objective, relevant evidence, permitted actions, and required result. Ask the child to return any question that would change the scope, together with the evidence needed to decide it.
 <!-- @end -->
 <!-- @only: agy -->
 - Subagents start in a separate conversation context by default, so pass concise context, target paths, and exact constraints directly in the prompt rather than telling the child to reread large trees of files.

@@ -79,7 +79,7 @@
 - The user makes final design, architecture, and scope decisions. The main agent develops proposals, assesses trade-offs, coordinates implementation, and owns integration. Keep ambiguous cross-cutting analysis and high-risk integration assessment in the main agent.
 - Use parallel workers for disjoint tasks when the benefit exceeds coordination cost. Read `public/delegation.md` before assigning work.
 <!-- @end -->
-- Assign independent audits to a fresh read-only reviewer on a provider other than Antigravity. If none is available, report the pending audit and available options.
+- Assign independent audits to a fresh read-only reviewer. Follow the provider selection and fallback rules in `public/delegation.md`.
 - Complete required repository validation. After it passes, broaden or repeat checks only for changed code, a failure, or a named unresolved risk. Avoid duplicate investigations and reviews that cannot change a decision.
 - Parallel implementation requires disjoint ownership and validation responsibilities. Run broad or memory-intensive validation one process at a time across all agents and worktrees.
 
